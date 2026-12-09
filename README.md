@@ -1,5 +1,7 @@
 # SafeToCall MCP server
 
+[![mcptry](https://mcptry.com/badge/xyz.safetocall/safetocall)](https://mcptry.com/servers/xyz.safetocall/safetocall)
+
 Read-only check of an EVM contract before you send a transaction: recent upgrade, queued timelock change, who can
 change it. Not an audit; lists not_checked[].
 
