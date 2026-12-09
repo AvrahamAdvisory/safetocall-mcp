@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "xyz.safetocall/safetocall",
+  "title": "SafeToCall: contract change check (not an audit)",
+  "description": "Pre-transaction EVM contract check: recent upgrades, queued timelock changes, who can change it.",
+  "version": "0.1.0",
+  "websiteUrl": "https://safetocall.xyz",
+  "repository": {
+    "url": "https://github.com/AvrahamAdvisory/safetocall-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://safetocall.xyz/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "safetocall-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SAFETOCALL_API",
+          "description": "SafeToCall API base URL",
+          "default": "https://safetocall.xyz",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://safetocall.xyz/mcp"
+    }
+  ]
+}
