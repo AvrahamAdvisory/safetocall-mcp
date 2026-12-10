@@ -3,8 +3,9 @@
 [![mcptry](https://mcptry.com/badge/xyz.safetocall/safetocall)](https://mcptry.com/servers/xyz.safetocall/safetocall)
 [![SafeToCall MCP server on Glama](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp/badges/score.svg)](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp)
 
-Read-only check of an EVM contract before you send a transaction: recent upgrade, queued timelock change, who can
-change it. Not an audit; lists not_checked[].
+Token and contract risk check for AI agents before a swap, approval or deposit: honeypot and rug-pull signals
+(simulated buy/sell, taxes, owner powers), recent proxy upgrades, queued timelock changes, who can change the
+contract. Read-only. Not an audit; every answer lists `not_checked[]`.
 
 <!-- mcp-name: xyz.safetocall/safetocall -->
 
@@ -16,6 +17,17 @@ and `evidence[]` explorer links, then the facts (proxy and implementation, last 
 changes with ETA, who can change it; for ERC-20 tokens owner powers, liquidity and a simulated buy/sell).
 `no_flags_found` means none of the checks that ran raised a flag - nothing more; it is not a safety guarantee.
 Every answer lists `not_checked[]` and is signed by the service key (EIP-191; verify with `GET /v1/verify`).
+
+## Use it for
+
+- **Check a token before a swap** - simulated buy and sell, buy/sell tax, owner powers: [safetocall.xyz/check/before-swap](https://safetocall.xyz/check/before-swap)
+- **Is this token a honeypot?** - if the simulated sell reverts, the verdict is `stop`: [safetocall.xyz/check/honeypot](https://safetocall.xyz/check/honeypot)
+- **Rug pull check** - what the owner can still do (mint, pause, blacklist, change fees) and the liquidity: [safetocall.xyz/check/rug-pull](https://safetocall.xyz/check/rug-pull)
+- **Token risk check for an AI agent**: [safetocall.xyz/check/token-risk](https://safetocall.xyz/check/token-risk)
+- **Check the spender before an approve** - recent upgrade, queued timelock change, single key / multisig / timelock: [safetocall.xyz/check/before-approve](https://safetocall.xyz/check/before-approve)
+- **Contract upgrade check** - was the code changed recently (proxy upgrade), who can upgrade it: [safetocall.xyz/check/contract-upgrade](https://safetocall.xyz/check/contract-upgrade)
+- **Timelock check** - queued changes and when they can execute: [safetocall.xyz/check/timelock](https://safetocall.xyz/check/timelock)
+- **Any contract before a transaction**: [safetocall.xyz/check/before-transaction](https://safetocall.xyz/check/before-transaction)
 
 ## Option A - remote server (recommended, nothing to install)
 
@@ -58,8 +70,8 @@ configuration it makes **no payment**: an HTTP 402 is returned to the model as d
 | `SAFETOCALL_MAX_PRICE_USDC` | `0.10` | never pay more than this per call |
 | `SAFETOCALL_PAYMENT_NETWORKS` | `eip155:8453,eip155:84532` | networks the key may pay on |
 
-Never put a seed phrase or the key of a wallet that holds real funds into an MCP config. The service currently
-settles payments on Base Sepolia (testnet).
+Never put a seed phrase or the key of a wallet that holds real funds into an MCP config. Payments settle in USDC
+on Base.
 Price: from $0.02 per check ($0.02 cached, $0.05 fresh); 5 free checks/day per signing address. The exact amount
 and network of each call are in its 402 response and at https://safetocall.xyz/pricing.
 
