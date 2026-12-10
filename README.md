@@ -1,4 +1,4 @@
-# SafeToCall MCP server
+# <img src="https://safetocall.xyz/logo.png" alt="SafeToCall logo" width="32" height="32"> SafeToCall MCP server
 
 [![mcptry](https://mcptry.com/badge/xyz.safetocall/safetocall)](https://mcptry.com/servers/xyz.safetocall/safetocall)
 [![SafeToCall MCP server on Glama](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp/badges/score.svg)](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp)
