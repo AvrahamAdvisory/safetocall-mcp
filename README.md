@@ -1,6 +1,7 @@
 # SafeToCall MCP server
 
 [![mcptry](https://mcptry.com/badge/xyz.safetocall/safetocall)](https://mcptry.com/servers/xyz.safetocall/safetocall)
+[![SafeToCall MCP server on Glama](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp/badges/score.svg)](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp)
 
 Read-only check of an EVM contract before you send a transaction: recent upgrade, queued timelock change, who can
 change it. Not an audit; lists not_checked[].
@@ -63,6 +64,12 @@ Price: from $0.02 per check ($0.02 cached, $0.05 fresh); 5 free checks/day per s
 and network of each call are in its 402 response and at https://safetocall.xyz/pricing.
 
 Install for payments: `uvx --from 'safetocall-mcp[pay]' safetocall-mcp` (adds the official `x402` client).
+
+## Try it on Glama
+
+The server is listed on Glama: https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp (hosted connector:
+https://glama.ai/mcp/connectors/xyz.safetocall/safetocall). There you can browse the tool, check its quality score and
+test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ## Check that it works
 
