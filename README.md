@@ -39,6 +39,10 @@ Claude Code:
 claude mcp add --transport http safetocall https://safetocall.xyz/mcp
 ```
 
+Kiro (one-click install):
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=safetocall&config=%7B%22url%22%3A%22https%3A%2F%2Fsafetocall.xyz%2Fmcp%22%7D)
+
 Gemini CLI (this repository is a Gemini CLI extension, see `gemini-extension.json`):
 ```
 gemini extensions install https://github.com/AvrahamAdvisory/safetocall-mcp
@@ -112,6 +116,7 @@ SAFETOCALL_LIVE=1 uv run --group test pytest -q -m live   # one call to the live
 
 - Docs: https://safetocall.xyz/docs - API: https://safetocall.xyz/openapi.json - https://safetocall.xyz/llms.txt
 - Terms: https://safetocall.xyz/terms - Privacy: https://safetocall.xyz/privacy
+- Support: hello@safetocall.xyz - https://safetocall.xyz/support
 - Security reports: privately via GitHub (see [SECURITY.md](SECURITY.md)); other issues: GitHub issues
 
 License: MIT.
