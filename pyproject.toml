@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "safetocall-mcp"
 version = "0.1.0"
-description = "MCP server (stdio) for SafeToCall: read-only check of an EVM contract before you send a transaction - recent upgrade, queued timelock change, who can change it. Not an audit."
+description = "MCP server for SafeToCall: token and contract risk check before an AI agent swaps, approves or deposits on EVM chains. Honeypot and rug-pull signals (simulated buy/sell, taxes, owner powers), recent proxy upgrades, queued timelock changes, who can change it. Read-only, not an audit."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "SafeToCall", email = "hello@safetocall.xyz" }]
-keywords = ["safetocall", "mcp", "model-context-protocol", "evm", "smart-contract", "timelock", "upgrade", "x402"]
+keywords = ["safetocall", "mcp", "model-context-protocol", "token-safety", "honeypot", "rug-pull", "token-risk", "evm", "smart-contract", "timelock", "upgrade", "x402"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
