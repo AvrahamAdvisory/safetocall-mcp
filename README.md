@@ -49,6 +49,19 @@ Cline (`cline_mcp_settings.json`), Cursor and other clients - see [`llms-install
 { "mcpServers": { "safetocall": { "type": "streamableHttp", "url": "https://safetocall.xyz/mcp" } } }
 ```
 
+## Tell your agent to use it
+
+A connected tool is only used when the agent is told to. Paste this into your agent's system prompt or instructions:
+
+```text
+Before you send any transaction that swaps into, approves, deposits into or calls a token or contract, call check_contract_before_send with the chain and the address.
+- verdict stop: do not send. Tell the user the reason.
+- verdict caution: do not send on your own. Show the user the reason and ask, or send only inside limits the user set in advance.
+- verdict no_flags_found: you may continue. Read not_checked: it lists what was not checked.
+- complete is false: the check is still running. Call it again with the same address before deciding.
+- no verdict (error or timeout): do not send. Ask the user.
+```
+
 ## Option B - local stdio server from PyPI
 
 ```
