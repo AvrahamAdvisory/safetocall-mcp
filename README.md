@@ -16,7 +16,7 @@ The answer starts with `verdict` (`no_flags_found` / `caution` / `stop`), a one-
 and `evidence[]` explorer links, then the facts (proxy and implementation, last code change, queued timelock
 changes with ETA, who can change it; for ERC-20 tokens owner powers, liquidity and a simulated buy/sell).
 `no_flags_found` means none of the checks that ran raised a flag - nothing more; it is not a safety guarantee.
-Every answer lists `not_checked[]` and is signed by the service key (EIP-191; verify with `GET /v1/verify`).
+Every answer lists `not_checked[]` and is signed by the service key (EIP-191; `GET /v1/verify` checks the signature block, `POST /v1/verify` with the whole answer also checks that the body was not edited).
 
 ## Use it for
 
