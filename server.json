@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "xyz.safetocall/safetocall",
-  "title": "SafeToCall: contract change check (not an audit)",
-  "description": "Pre-transaction EVM contract check: recent upgrades, queued timelock changes, who can change it.",
-  "version": "0.1.0",
+  "title": "SafeToCall: token and contract risk check before sending",
+  "description": "Honeypot, rug pull, proxy upgrade and timelock check of an EVM token or contract before a send.",
+  "version": "0.1.2",
   "websiteUrl": "https://safetocall.xyz",
   "repository": {
     "url": "https://github.com/AvrahamAdvisory/safetocall-mcp",
@@ -23,7 +23,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "safetocall-mcp",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
