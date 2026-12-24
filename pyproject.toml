@@ -4,23 +4,28 @@ build-backend = "hatchling.build"
 
 [project]
 name = "safetocall-mcp"
-version = "0.1.0"
-description = "MCP server for SafeToCall: token and contract risk check before an AI agent swaps, approves or deposits on EVM chains. Honeypot and rug-pull signals (simulated buy/sell, taxes, owner powers), recent proxy upgrades, queued timelock changes, who can change it. Read-only, not an audit."
+version = "0.2.0"
+description = "MCP server (stdio) for SafeToCall: read-only check of an EVM token or contract before you send a transaction - honeypot and rug pull signals for tokens, recent upgrade, queued timelock change, who can change it. Not an audit."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "SafeToCall", email = "hello@safetocall.xyz" }]
-keywords = ["safetocall", "mcp", "model-context-protocol", "token-safety", "honeypot", "rug-pull", "token-risk", "evm", "smart-contract", "timelock", "upgrade", "x402"]
+keywords = ["safetocall", "mcp", "mcp-server", "model-context-protocol", "evm", "smart-contract", "timelock", "upgrade", "x402", "honeypot", "rug-pull", "token-risk", "token-safety", "pre-transaction", "web3-security", "ai-agents"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
   "mcp>=1.30.0,<2",
   "httpx>=0.28.1,<1",
   "eth-account>=0.14.0,<0.15",
+  "safetocall>=0.3.0,<0.4",
 ]
 
 [project.optional-dependencies]
@@ -32,6 +37,7 @@ safetocall-mcp = "safetocall_mcp.server:main"
 [project.urls]
 Homepage = "https://safetocall.xyz"
 Documentation = "https://safetocall.xyz/docs"
+Repository = "https://github.com/AvrahamAdvisory/safetocall-mcp"
 Source = "https://github.com/AvrahamAdvisory/safetocall-mcp"
 Issues = "https://github.com/AvrahamAdvisory/safetocall-mcp/issues"
 
@@ -43,7 +49,7 @@ lint = ["ruff==0.17.6"]
 packages = ["safetocall_mcp"]
 
 [tool.hatch.build.targets.sdist]
-include = ["safetocall_mcp", "tests", "README.md", "LICENSE", "pyproject.toml"]
+include = ["safetocall_mcp", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

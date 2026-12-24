@@ -117,6 +117,7 @@ SAFETOCALL_LIVE=1 uv run --group test pytest -q -m live   # one call to the live
 - Docs: https://safetocall.xyz/docs - API: https://safetocall.xyz/openapi.json - https://safetocall.xyz/llms.txt
 - Terms: https://safetocall.xyz/terms - Privacy: https://safetocall.xyz/privacy
 - Support: hello@safetocall.xyz - https://safetocall.xyz/support
+- Wallet connectors for Tether WDK, Dynamic Transaction Review and Turnkey policies: https://github.com/safetocall/wallet-connectors
 - Wallets and platforms (annual plans, own keys, signed answers kept as a record): https://safetocall.xyz/wallets
 - Security reports: privately via GitHub (see [SECURITY.md](SECURITY.md)); other issues: GitHub issues
 
