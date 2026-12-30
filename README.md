@@ -4,23 +4,24 @@
 [![SafeToCall MCP server on Glama](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp/badges/score.svg)](https://glama.ai/mcp/servers/AvrahamAdvisory/safetocall-mcp)
 
 Token and contract risk check for AI agents before a swap, approval or deposit: honeypot and rug-pull signals
-(simulated buy/sell, taxes, owner powers), recent proxy upgrades, queued timelock changes, who can change the
+(owner powers; on Ethereum, Base and Arbitrum also a simulated buy/sell and taxes), recent proxy upgrades, queued timelock changes, who can change the
 contract. Read-only. Not an audit; every answer lists `not_checked[]`.
 
 <!-- mcp-name: xyz.safetocall/safetocall -->
 
 One tool, `check_contract_before_send(chain_id, address)`, for Ethereum (1), Base (8453), Arbitrum One (42161),
-Optimism (10), Polygon (137) and BSC (56). It never signs or sends transactions and never needs a seed phrase.
+Optimism (10), Polygon (137), BSC (56) and Robinhood Chain (4663). It never signs or sends transactions and never needs a seed phrase.
 
 The answer starts with `verdict` (`no_flags_found` / `caution` / `stop`), a one-line `reason`, `checked_at_block`
 and `evidence[]` explorer links, then the facts (proxy and implementation, last code change, queued timelock
-changes with ETA, who can change it; for ERC-20 tokens owner powers, liquidity and a simulated buy/sell).
+changes with ETA, who can change it; for ERC-20 tokens owner powers and, on Ethereum, Base and Arbitrum only,
+liquidity and a simulated buy/sell).
 `no_flags_found` means none of the checks that ran raised a flag - nothing more; it is not a safety guarantee.
 Every answer lists `not_checked[]`. The free MCP check returns a condensed verdict, reason and limitations, signed by the service key (EIP-191 and EIP-712). The full HTTP answer adds detailed findings and evidence links, with the same signatures (EIP-191; `GET /v1/verify` checks the signature block, `POST /v1/verify` with the whole answer also checks that the body was not edited).
 
 ## Use it for
 
-- **Check a token before a swap** - simulated buy and sell, buy/sell tax, owner powers: [safetocall.xyz/check/before-swap](https://safetocall.xyz/check/before-swap)
+- **Check a token before a swap** - owner powers; on Ethereum, Base and Arbitrum also a simulated buy and sell and taxes: [safetocall.xyz/check/before-swap](https://safetocall.xyz/check/before-swap)
 - **Is this token a honeypot?** - if the simulated sell reverts, the verdict is `stop`: [safetocall.xyz/check/honeypot](https://safetocall.xyz/check/honeypot)
 - **Rug pull check** - what the owner can still do (mint, pause, blacklist, change fees) and the liquidity: [safetocall.xyz/check/rug-pull](https://safetocall.xyz/check/rug-pull)
 - **Token risk check for an AI agent**: [safetocall.xyz/check/token-risk](https://safetocall.xyz/check/token-risk)
